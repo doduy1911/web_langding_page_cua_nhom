@@ -269,6 +269,43 @@
     @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
     @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
 
+    /* ══ CÔNG TRÌNH ══ */
+    .projects-section { background: #fff; padding: 72px 0; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .project-card { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,.1); cursor: pointer; position: relative; background: #000; transition: .25s; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px rgba(0,0,0,.18); }
+    .project-thumb { position: relative; height: 220px; overflow: hidden; }
+    .project-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .project-thumb .play-overlay { position: absolute; inset: 0; background: rgba(0,20,60,.48); display: flex; align-items: center; justify-content: center; transition: .25s; }
+    .project-card:hover .play-overlay { background: rgba(0,20,60,.65); }
+    .play-btn { width: 62px; height: 62px; border-radius: 50%; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; transition: .25s; }
+    .project-card:hover .play-btn { background: #fff; transform: scale(1.1); }
+    .play-btn i { color: var(--blue2); font-size: 22px; margin-left: 4px; }
+    .project-info { padding: 16px 18px 20px; background: #fff; }
+    .project-info h4 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .project-info p { font-size: 13px; color: #777; line-height: 1.55; }
+    .project-tag { display: inline-block; background: var(--light); color: var(--blue2); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 3px; margin-top: 8px; }
+    @media (max-width: 900px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .project-grid { grid-template-columns: 1fr; } .project-thumb { height: 200px; } }
+
+    /* ══ VIDEO MODAL ══ */
+    .video-modal { display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.85); align-items: center; justify-content: center; padding: 20px; }
+    .video-modal.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 14px; overflow: hidden; max-width: 860px; width: 100%; box-shadow: 0 24px 60px rgba(0,0,0,.5); animation: modalIn .25s ease; }
+    @keyframes modalIn { from { opacity:0; transform: scale(.95); } to { opacity:1; transform: scale(1); } }
+    .modal-video-wrap { position: relative; background: #000; }
+    .modal-video-wrap video { width: 100%; max-height: 480px; display: block; object-fit: contain; }
+    .modal-close { position: absolute; top: 10px; right: 12px; background: rgba(0,0,0,.6); color: #fff; border: none; border-radius: 50%; width: 34px; height: 34px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; transition: .2s; }
+    .modal-close:hover { background: rgba(192,57,43,.9); }
+    .modal-body { padding: 22px 26px 26px; }
+    .modal-body h3 { font-size: 19px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+    .modal-meta { font-size: 12.5px; color: #aaa; margin-bottom: 12px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .modal-meta span { display: flex; align-items: center; gap: 5px; }
+    .modal-meta i { color: var(--blue2); }
+    .modal-body p { font-size: 14px; color: #555; line-height: 1.75; }
+    .modal-cta { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 600px) { .modal-body { padding: 16px 18px 20px; } .modal-body h3 { font-size: 16px; } }
+
     /* ══ FLOATING ══ */
     .floating { position: fixed; right: 16px; bottom: 76px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
     .float-btn { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; text-decoration: none; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.25); transition: .2s; }
@@ -280,6 +317,146 @@
     .scroll-top { position: fixed; right: 16px; bottom: 20px; z-index: 9999; width: 44px; height: 44px; border-radius: 50%; background: var(--blue); color: #fff; border: none; cursor: pointer; font-size: 17px; box-shadow: 0 4px 14px rgba(0,0,0,.2); transition: .2s; display: none; align-items: center; justify-content: center; }
     .scroll-top.show { display: flex; }
     .scroll-top:hover { background: var(--blue2); }
+
+    /* ══ MOBILE RESPONSIVE OVERHAUL ══ */
+    @media (max-width: 768px) {
+      section { padding: 48px 0; }
+      .section-title { margin-bottom: 30px; }
+      .section-title p { font-size: 14px; }
+      .cta-banner { padding: 48px 0; }
+      .process-section { padding: 48px 0; }
+      .products-section { padding: 48px 0; }
+      .contact-section { padding: 48px 0; }
+      .projects-section { padding: 48px 0; }
+      .intro-img-wrap img { height: 280px; }
+      .stats-row { gap: 16px; flex-wrap: wrap; }
+      .partners-strip { padding: 32px 0; }
+      .partner-logo { width: 100px; height: 52px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 14px; }
+      section { padding: 38px 0; }
+      .section-title { margin-bottom: 22px; }
+      .section-title .tag { font-size: 10px; letter-spacing: 1.5px; }
+      .section-title h2 { font-size: 20px; margin-bottom: 8px; }
+      .section-title p { font-size: 13px; }
+
+      /* Top bar – ẩn trên điện thoại nhỏ */
+      .topbar { display: none; }
+
+      /* Header */
+      .logo img { height: 40px; }
+      .logo-text span:first-child { font-size: 17px; letter-spacing: 1px; }
+      .logo-text span:last-child { font-size: 10px; }
+
+      /* Hero */
+      .slide-content { padding: 0 14px; }
+      .slide-badge { font-size: 10px; letter-spacing: 1px; padding: 3px 12px; margin-bottom: 12px; }
+      .slide-content h2 { font-size: 13px; margin-bottom: 20px; }
+
+      /* Buttons chung */
+      .btn { padding: 10px 20px; font-size: 13px; letter-spacing: .5px; }
+
+      /* Intro / giới thiệu */
+      .intro-img-wrap img { height: 210px; }
+      .intro-year-badge { bottom: 12px; left: 12px; padding: 8px 12px; }
+      .intro-year-badge .num { font-size: 20px; }
+      .intro-year-badge .lbl { font-size: 11px; }
+      .intro-text h2 { font-size: 19px; }
+      .intro-text p { font-size: 13.5px; margin-bottom: 12px; }
+      .cert-grid { gap: 8px; }
+      .cert-card img { height: 58px; }
+      .cert-card span { font-size: 10px; }
+      .stats-row { gap: 10px; }
+      .stat .num { font-size: 20px; }
+      .stat .lbl { font-size: 11px; }
+      /* Hai nút "Liên hệ" & "Xem sản phẩm" trong intro xếp dọc */
+      .intro-text > div:last-child { display: flex; flex-direction: column; gap: 10px; }
+      .intro-text > div:last-child .btn { margin-left: 0 !important; text-align: center; }
+
+      /* Sản phẩm – tabs */
+      .tab-btn { padding: 7px 9px; font-size: 11.5px; }
+      .product-grid { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+      .product-card .img-wrap { height: 125px; }
+      .product-card .info { padding: 9px 10px 12px; }
+      .product-card .info h4 { font-size: 11.5px; }
+      .product-card .info p { font-size: 11px; }
+      .product-tag { font-size: 10px; padding: 2px 6px; }
+
+      /* Tại sao chọn chúng tôi */
+      .why-card { padding: 22px 14px; }
+      .why-icon { width: 56px; height: 56px; font-size: 21px; margin-bottom: 14px; }
+      .why-card h3 { font-size: 14px; margin-bottom: 8px; }
+      .why-card p { font-size: 13px; }
+
+      /* Quy trình */
+      .step-num { width: 54px; height: 54px; font-size: 16px; }
+      .step h4 { font-size: 13px; }
+      .step p { font-size: 12px; }
+
+      /* Đánh giá */
+      .review-card { padding: 18px 14px; }
+      .reviewer-info h4 { font-size: 14px; }
+      blockquote { font-size: 13px; }
+
+      /* Đối tác */
+      .partners-strip { padding: 22px 0; }
+      .partners-title { font-size: 13px; }
+      .partners-logos { gap: 8px; }
+      .partner-logo { width: 78px; height: 44px; padding: 5px; border-radius: 6px; }
+
+      /* CTA Banner */
+      .cta-banner { padding: 36px 0; }
+      .cta-banner h2 { font-size: 18px; margin-bottom: 10px; }
+      .cta-banner p { font-size: 13px; margin-bottom: 20px; }
+      .cta-banner .btn { display: block; margin: 0 auto 10px; max-width: 260px; text-align: center; }
+      .btn-outline-white { margin-left: 0 !important; }
+
+      /* Liên hệ */
+      .contact-info-card { padding: 18px 16px; }
+      .contact-info-card h3 { font-size: 16px; margin-bottom: 18px; }
+      .form-control { padding: 11px 13px; font-size: 13.5px; }
+      .info-icon { width: 36px; height: 36px; flex-shrink: 0; }
+
+      /* Công trình */
+      .project-grid { gap: 14px; }
+      .project-thumb { height: 190px; }
+      .play-btn { width: 52px; height: 52px; }
+      .play-btn i { font-size: 18px; }
+      .project-info { padding: 12px 14px 16px; }
+      .project-info h4 { font-size: 13.5px; margin-bottom: 4px; }
+      .project-info p { font-size: 12px; }
+
+      /* Modal video */
+      .video-modal { padding: 8px; }
+      .modal-box { border-radius: 10px; max-height: 92vh; overflow-y: auto; }
+      .modal-video-wrap video { max-height: 210px; }
+      .modal-body { padding: 14px 14px 18px; }
+      .modal-body h3 { font-size: 15px; }
+      .modal-meta { font-size: 11.5px; gap: 10px; margin-bottom: 8px; }
+      .modal-body p { font-size: 13px; }
+      .modal-cta { flex-direction: column; }
+      .modal-cta .btn { width: 100%; text-align: center; }
+
+      /* Footer */
+      footer { padding: 30px 0 0; }
+      .footer-grid { gap: 22px; margin-bottom: 28px; }
+      footer h4 { font-size: 13px; margin-bottom: 12px; padding-bottom: 8px; }
+      .footer-logo span { font-size: 16px; }
+      .footer-about { font-size: 13px !important; }
+      footer ul li a { font-size: 13px; }
+      .footer-contact-row span { font-size: 13px; }
+      .newsletter-form input { padding: 8px 10px; font-size: 12px; }
+      .newsletter-form button { padding: 8px 10px; font-size: 12px; }
+      .footer-bottom p { font-size: 12px; }
+      .footer-links a { font-size: 12px; gap: 12px; }
+
+      /* Floating */
+      .floating { right: 10px; bottom: 62px; gap: 8px; }
+      .float-btn { width: 42px; height: 42px; font-size: 17px; }
+      .scroll-top { right: 10px; bottom: 14px; width: 38px; height: 38px; font-size: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -328,6 +505,7 @@
             </ul>
           </li>
           <li><a href="#services">Dịch vụ</a></li>
+          <li><a href="#cong-trinh">Công Trình</a></li>
           <li><a href="#news">Tin tức</a></li>
           <li><a href="#contact">Liên hệ</a></li>
         </ul>
@@ -350,6 +528,7 @@
         <li><a href="#products">↳ Phụ Kiện</a></li>
       </ul>
       <li><a href="#services">Dịch vụ</a></li>
+      <li><a href="#cong-trinh">Công Trình</a></li>
       <li><a href="#news">Tin tức</a></li>
       <li><a href="#contact">Liên hệ</a></li>
     </ul>
@@ -375,7 +554,7 @@
   <div class="container">
     <div class="intro-grid">
       <div class="intro-img-wrap">
-        <img src="images/banner/slide2.jpg" alt="Xưởng nhôm Katashi" style="width:100%;height:420px;object-fit:cover;border-radius:12px;" />
+        <img src="images/banner/slide1.png" alt="Xưởng nhôm Katashi" style="width:100%;height:420px;object-fit:cover;border-radius:12px;" />
         <div class="intro-year-badge">
           <div class="num">10+</div>
           <div class="lbl">Năm kinh nghiệm</div>
@@ -435,7 +614,7 @@
           <div class="img-wrap"><img src="images/sanpham/cua-so-1-canh-quay.jpg" alt="Cửa Sổ 1 Cánh Quay"><div class="overlay"><span>Xem chi tiết</span></div></div>
           <div class="info"><h4>CỬA SỔ 1 CÁNH QUAY</h4><p>Cánh quay 90°, tiết kiệm không gian, dễ vệ sinh</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
         </a>
-        <a href="san-pham/chi-tiet/cua-di-2-canh.html" class="product-card">
+        <!-- <a href="san-pham/chi-tiet/cua-di-2-canh.html" class="product-card">
           <div class="img-wrap"><img src="images/sanpham/cua-di-2-canh.jpg" alt="Cửa Đi 2 Cánh Mở Quay"><div class="overlay"><span>Xem chi tiết</span></div></div>
           <div class="info"><h4>CỬA ĐI 2 CÁNH MỞ QUAY</h4><p>Cửa đôi sang trọng, chắc chắn, phù hợp nhà rộng</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
         </a>
@@ -458,7 +637,7 @@
         <a href="san-pham/chi-tiet/cua-di.html" class="product-card">
           <div class="img-wrap"><img src="images/sanpham/cua-di.jpg" alt="Cửa Đi Tiêu Chuẩn"><div class="overlay"><span>Xem chi tiết</span></div></div>
           <div class="info"><h4>CỬA ĐI TIÊU CHUẨN</h4><p>Đa năng, phù hợp mọi công trình dân dụng</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
-        </a>
+        </a> -->
       </div>
     </div>
 
@@ -604,7 +783,7 @@
 </section>
 
 <!-- TIN TỨC -->
-<section id="news">
+<!-- <section id="news">
   <div class="container">
     <div class="section-title">
       <div class="tag">Tin Tức & Sự Kiện</div>
@@ -672,7 +851,7 @@
       <a href="#" class="btn btn-primary">Xem Tất Cả Tin Tức</a>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- ĐÁNH GIÁ KHÁCH HÀNG -->
 <section id="reviews" class="reviews-section">
@@ -732,6 +911,121 @@
       <div class="partner-logo"><img src="images/partners/partner5.jpg" alt="Đối tác 5"></div>
       <div class="partner-logo"><img src="images/partners/partner6.jpg" alt="Đối tác 6"></div>
       <div class="partner-logo"><img src="images/partners/partner7.jpg" alt="Đối tác 7"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CÔNG TRÌNH ĐÃ LÀM -->
+<section id="cong-trinh" class="projects-section">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag">Thực Tế Thi Công</div>
+      <h2>CÔNG TRÌNH ĐÃ THỰC HIỆN</h2>
+      <p>Những công trình tiêu biểu mà xưởng Katashi đã thi công – bằng chứng thực tế về chất lượng và tay nghề.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="project-grid">
+
+      <!-- Video 1 -->
+      <div class="project-card" onclick="openModal('video/video_cua_2_canh.mp4','Cửa Đi 2 Cánh – Biệt Thự Hà Đông','Hà Đông, Hà Nội','Cửa nhôm 2 cánh mở quay hệ Katashi, sơn tĩnh điện màu vân gỗ. Thi công hoàn thiện trong 1 ngày, bàn giao đúng hẹn cho chủ đầu tư.')">
+        <div class="project-thumb">
+          <video src="video/video_cua_2_canh.mp4" muted preload="metadata" onloadedmetadata="this.currentTime=1"></video>
+          <div class="play-overlay"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="project-info">
+          <h4>Cửa Đi 2 Cánh – Biệt Thự Hà Đông</h4>
+          <p>Hệ cửa nhôm 2 cánh mở quay, sơn tĩnh điện vân gỗ, lắp đặt tại biệt thự cao cấp.</p>
+          <span class="project-tag">Cửa Nhôm Katashi</span>
+        </div>
+      </div>
+
+      <!-- Video 2 -->
+      <div class="project-card" onclick="openModal('video/FDown.vn_0b6c4466_720p (HD).mp4','Công Trình Thi Công 2','Hà Nội & vùng lân cận','Xưởng Katashi thi công hệ cửa nhôm cao cấp cho công trình dân dụng. Toàn bộ sản phẩm được sản xuất trực tiếp tại xưởng, kiểm tra nghiêm ngặt trước khi xuất xưởng.')">
+        <div class="project-thumb">
+          <video src="video/FDown.vn_0b6c4466_720p (HD).mp4" muted preload="metadata" onloadedmetadata="this.currentTime=1"></video>
+          <div class="play-overlay"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="project-info">
+          <h4>Công Trình Thi Công 2</h4>
+          <p>Hệ cửa nhôm cao cấp sản xuất tại xưởng, lắp đặt tận công trình dân dụng.</p>
+          <span class="project-tag">Cửa Nhôm Katashi</span>
+        </div>
+      </div>
+
+      <!-- Video 3 -->
+      <div class="project-card" onclick="openModal('video/FDown.vn_69ef897a_720p (HD).mp4','Công Trình Thi Công 3','Hà Nội & vùng lân cận','Katashi cung cấp và lắp đặt hệ cửa nhôm chuyên nghiệp. Đội thợ tay nghề cao, thi công gọn gàng, đảm bảo tiến độ công trình theo yêu cầu khách hàng.')">
+        <div class="project-thumb">
+          <video src="video/FDown.vn_69ef897a_720p (HD).mp4" muted preload="metadata" onloadedmetadata="this.currentTime=1"></video>
+          <div class="play-overlay"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="project-info">
+          <h4>Công Trình Thi Công 3</h4>
+          <p>Đội thi công chuyên nghiệp, lắp đặt đúng kỹ thuật, bàn giao đúng tiến độ.</p>
+          <span class="project-tag">Lắp Đặt Chuyên Nghiệp</span>
+        </div>
+      </div>
+
+      <!-- Video 4 -->
+      <div class="project-card" onclick="openModal('video/FDown.vn_738d7458_720p (HD).mp4','Công Trình Thi Công 4','Hà Nội & vùng lân cận','Xưởng nhôm Katashi thực hiện thi công hệ cửa cuốn và cửa đi cho công trình thương mại. Sản phẩm bền đẹp, vận hành êm ái, đáp ứng tiêu chuẩn kỹ thuật cao.')">
+        <div class="project-thumb">
+          <video src="video/FDown.vn_738d7458_720p (HD).mp4" muted preload="metadata" onloadedmetadata="this.currentTime=1"></video>
+          <div class="play-overlay"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="project-info">
+          <h4>Công Trình Thi Công 4</h4>
+          <p>Cửa cuốn và cửa đi nhôm cao cấp cho công trình thương mại, vận hành êm ái.</p>
+          <span class="project-tag">Cửa Cuốn Katashi</span>
+        </div>
+      </div>
+
+      <!-- Video 5 -->
+      <div class="project-card" onclick="openModal('video/FDown.vn_950b45a0_720p (HD).mp4','Công Trình Thi Công 5','Hà Nội & vùng lân cận','Katashi cung cấp hệ mặt dựng và cửa nhôm cho công trình lớn. Vật liệu đạt tiêu chuẩn Nhật Bản, sơn tĩnh điện bền màu trên 15 năm ngoài trời.')">
+        <div class="project-thumb">
+          <video src="video/FDown.vn_950b45a0_720p (HD).mp4" muted preload="metadata" onloadedmetadata="this.currentTime=1"></video>
+          <div class="play-overlay"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="project-info">
+          <h4>Công Trình Thi Công 5</h4>
+          <p>Hệ mặt dựng và cửa nhôm tiêu chuẩn Nhật cho công trình quy mô lớn.</p>
+          <span class="project-tag">Hệ Mặt Dựng</span>
+        </div>
+      </div>
+
+      <!-- Video 6 -->
+      <div class="project-card" onclick="openModal('video/FDown.vn_a93f72a2_720p (HD).mp4','Công Trình Thi Công 6','Hà Nội & vùng lân cận','Xưởng Katashi hoàn thiện công trình lắp đặt cửa nhôm trọn gói. Từ khảo sát, sản xuất đến thi công – tất cả đều do đội ngũ xưởng thực hiện, cam kết bảo hành 10 năm.')">
+        <div class="project-thumb">
+          <video src="video/FDown.vn_a93f72a2_720p (HD).mp4" muted preload="metadata" onloadedmetadata="this.currentTime=1"></video>
+          <div class="play-overlay"><div class="play-btn"><i class="fas fa-play"></i></div></div>
+        </div>
+        <div class="project-info">
+          <h4>Công Trình Thi Công 6</h4>
+          <p>Trọn gói từ khảo sát, sản xuất đến thi công – bảo hành 10 năm toàn diện.</p>
+          <span class="project-tag">Lắp Đặt Trọn Gói</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal" id="videoModal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-video-wrap">
+      <video id="modalVideo" controls playsinline style="width:100%;max-height:480px;display:block;object-fit:contain;background:#000"></video>
+      <button class="modal-close" onclick="closeModalDirect()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <h3 id="modalTitle"></h3>
+      <div class="modal-meta">
+        <span><i class="fas fa-map-marker-alt"></i><span id="modalLocation"></span></span>
+        <span><i class="fas fa-hard-hat"></i> Xưởng Nhôm Katashi</span>
+      </div>
+      <p id="modalDesc"></p>
+      <div class="modal-cta">
+        <a href="#contact" class="btn btn-primary" onclick="closeModalDirect()"><i class="fas fa-paper-plane" style="margin-right:6px"></i>Yêu Cầu Báo Giá</a>
+        <a href="tel:0983616472" class="btn btn-outline-blue"><i class="fas fa-phone-alt" style="margin-right:6px"></i>Gọi Ngay</a>
+      </div>
     </div>
   </div>
 </div>
@@ -880,6 +1174,31 @@
 </button>
 
 <script>
+  // ── VIDEO MODAL ──
+  function openModal(src, title, location, desc) {
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('modalVideo');
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalLocation').textContent = location;
+    document.getElementById('modalDesc').textContent = desc;
+    video.src = src;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    video.play();
+  }
+  function closeModalDirect() {
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('modalVideo');
+    video.pause();
+    video.src = '';
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModal(e) {
+    if (e.target === document.getElementById('videoModal')) closeModalDirect();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
   // ── TABS ──
   function switchTab(n) {
     document.querySelectorAll('.tab-content').forEach((t, i) => t.classList.toggle('active', i === n));
