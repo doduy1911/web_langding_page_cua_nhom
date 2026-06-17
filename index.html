@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KATASHI - Xưởng Sản Xuất Cửa Nhôm Tại Hà Nội</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Roboto', sans-serif; color: #333; background: #fff; overflow-x: hidden; }
+
+    :root {
+      --blue:   #003f8a;
+      --blue2:  #0059c1;
+      --gold:   #d4a017;
+      --light:  #f4f7fb;
+      --dark:   #1a1a2e;
+      --red:    #c0392b;
+    }
+
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* ══ TOP BAR ══ */
+    .topbar { background: var(--dark); color: #ccc; font-size: 13px; padding: 7px 0; }
+    .topbar .inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .topbar a { color: #ccc; text-decoration: none; transition: .2s; }
+    .topbar a:hover { color: #fff; }
+    .topbar .left { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .topbar .right { display: flex; gap: 12px; align-items: center; }
+    .lang-btn { background: none; border: 1px solid #555; color: #ccc; padding: 2px 8px; border-radius: 3px; cursor: pointer; font-size: 12px; text-decoration: none; transition: .2s; }
+    .lang-btn:hover { background: var(--blue2); border-color: var(--blue2); color: #fff; }
+    @media (max-width: 600px) { .topbar .left span:first-child { display: none; } }
+
+    /* ══ HEADER ══ */
+    header { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.12); position: sticky; top: 0; z-index: 1000; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+    .logo img { height: 52px; width: auto; }
+    .logo-text span:first-child { display: block; font-size: 20px; font-weight: 900; color: var(--blue); letter-spacing: 2px; }
+    .logo-text span:last-child { display: block; font-size: 11px; color: #888; }
+
+    /* NAV desktop */
+    nav ul { display: flex; list-style: none; gap: 2px; }
+    nav ul li { position: relative; }
+    nav ul li a { display: block; padding: 9px 14px; color: #333; font-weight: 500; font-size: 14px; text-decoration: none; border-radius: 4px; transition: .2s; white-space: nowrap; }
+    nav ul li a:hover, nav ul li a.active { color: var(--blue2); background: var(--light); }
+    .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; min-width: 210px; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.15); z-index: 1001; border-top: 3px solid var(--blue2); overflow: hidden; }
+    nav ul li:hover .dropdown { display: block; }
+    .dropdown li a { padding: 10px 18px; font-weight: 400; font-size: 13.5px; }
+    .dropdown li a:hover { background: var(--light); padding-left: 24px; }
+
+    /* Hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: .3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav { display: none; background: #fff; border-top: 1px solid #eee; padding: 12px 0; box-shadow: 0 8px 20px rgba(0,0,0,.1); }
+    .mobile-nav.open { display: block; }
+    .mobile-nav ul { list-style: none; }
+    .mobile-nav ul li a { display: block; padding: 12px 24px; font-size: 15px; color: #333; text-decoration: none; border-bottom: 1px solid #f0f0f0; font-weight: 500; }
+    .mobile-nav ul li a:hover { color: var(--blue2); background: var(--light); }
+    .mobile-nav .sub a { padding-left: 40px; font-size: 13.5px; color: #666; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ══ SECTION COMMON ══ */
+    section { padding: 72px 0; }
+    .section-title { text-align: center; margin-bottom: 48px; }
+    .section-title .tag { display: inline-block; color: var(--blue2); font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+    .section-title h2 { font-size: clamp(22px, 3.5vw, 36px); font-weight: 800; color: var(--dark); margin-bottom: 12px; line-height: 1.2; }
+    .section-title p { color: #666; max-width: 640px; margin: 0 auto; line-height: 1.7; font-size: 15px; }
+    .divider { width: 56px; height: 4px; background: var(--gold); margin: 14px auto 0; border-radius: 2px; }
+    .btn { display: inline-block; padding: 12px 30px; border-radius: 4px; font-size: 14px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; transition: .25s; cursor: pointer; border: none; }
+    .btn-primary { background: var(--blue2); color: #fff; }
+    .btn-primary:hover { background: #004ac2; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,89,193,.3); }
+    .btn-outline-blue { background: transparent; color: var(--blue2); border: 2px solid var(--blue2); }
+    .btn-outline-blue:hover { background: var(--blue2); color: #fff; transform: translateY(-2px); }
+    .btn-outline-white { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); margin-left: 12px; }
+    .btn-outline-white:hover { background: rgba(255,255,255,.15); transform: translateY(-2px); }
+    .btn-white { background: #fff; color: var(--blue2); }
+    .btn-white:hover { background: #e8f0fe; transform: translateY(-2px); }
+    .text-center { text-align: center; }
+
+    /* ══ HERO SLIDER ══ */
+    .hero { position: relative; overflow: hidden; background: var(--dark); }
+    .slide { width: 100%; height: 100vh; min-height: 520px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; }
+    .slide-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,20,60,.72) 0%, rgba(0,50,120,.4) 60%, transparent 100%); }
+    .slide-content { position: relative; z-index: 2; text-align: center; color: #fff; padding: 0 20px; max-width: 760px; }
+    .slide-badge { display: inline-block; background: var(--gold); color: #1a1a2e; padding: 4px 18px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 2px; margin-bottom: 20px; text-transform: uppercase; }
+    .slide-content h1 { font-size: clamp(26px, 5vw, 54px); font-weight: 900; line-height: 1.1; text-shadow: 0 2px 12px rgba(0,0,0,.4); margin-bottom: 14px; }
+    .slide-content h2 { font-size: clamp(14px, 2vw, 20px); font-weight: 400; opacity: .88; margin-bottom: 30px; line-height: 1.5; }
+    @media (max-width: 600px) {
+      .slide { height: 100svh; }
+      .btn-outline-white { display: none; }
+    }
+
+    /* ══ INTRO ══ */
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .intro-img-wrap { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.15); }
+    .intro-img-wrap img { width: 100%; height: 420px; object-fit: cover; border-radius: 12px; }
+    .intro-year-badge { position: absolute; bottom: 24px; left: 24px; background: var(--blue); color: #fff; padding: 12px 18px; border-radius: 8px; }
+    .intro-year-badge .num { font-size: 28px; font-weight: 900; line-height: 1; }
+    .intro-year-badge .lbl { font-size: 12px; opacity: .85; margin-top: 2px; }
+    .intro-text h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+    .intro-text .highlight { color: var(--blue2); }
+    .intro-text p { color: #555; line-height: 1.8; margin-bottom: 16px; font-size: 15px; }
+    .cert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0; }
+    .cert-card { border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; text-align: center; padding: 6px; }
+    .cert-card img { width: 100%; height: 80px; object-fit: contain; }
+    .cert-card span { display: block; font-size: 11px; font-weight: 600; color: var(--blue); margin-top: 4px; }
+    .stats-row { display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+    .stat .num { font-size: 28px; font-weight: 900; color: var(--blue2); line-height: 1; }
+    .stat .lbl { font-size: 12px; color: #888; margin-top: 4px; }
+    @media (max-width: 900px) {
+      .intro-grid { grid-template-columns: 1fr; gap: 32px; }
+      .cert-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ══ PRODUCTS ══ */
+    a.product-card { display: block; text-decoration: none; color: inherit; }
+    .products-section { background: var(--light); padding: 72px 0; }
+    .product-tabs { display: flex; gap: 4px; margin-bottom: 36px; flex-wrap: wrap; border-bottom: 2px solid #dde3ed; }
+    .tab-btn { padding: 10px 20px; background: none; border: none; cursor: pointer; font-size: 14px; font-weight: 600; color: #666; border-radius: 4px 4px 0 0; transition: .2s; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+    .tab-btn.active { color: var(--blue2); border-bottom-color: var(--blue2); background: rgba(0,89,193,.06); }
+    .tab-btn:hover { color: var(--blue2); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn .3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .product-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 14px rgba(0,0,0,.07); transition: .25s; cursor: pointer; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.15); }
+    .product-card .img-wrap { height: 200px; overflow: hidden; position: relative; background: #eef2f7; }
+    .product-card .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .product-card:hover .img-wrap img { transform: scale(1.06); }
+    .product-card .overlay { position: absolute; inset: 0; background: rgba(0,89,193,.82); display: flex; align-items: center; justify-content: center; opacity: 0; transition: .25s; }
+    .product-card:hover .overlay { opacity: 1; }
+    .overlay span { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
+    .product-card .info { padding: 14px 16px 18px; }
+    .product-card .info h4 { font-size: 13.5px; font-weight: 700; color: var(--dark); margin-bottom: 4px; line-height: 1.4; }
+    .product-card .info p { font-size: 12px; color: #888; line-height: 1.5; }
+    .product-tag { display: inline-block; background: var(--light); color: var(--blue2); font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 3px; margin-top: 8px; }
+    @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .product-grid { grid-template-columns: 1fr 1fr; gap: 12px; } .product-card .img-wrap { height: 150px; } }
+
+    /* ══ WHY US ══ */
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .why-card { text-align: center; padding: 36px 20px; background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.07); transition: .25s; }
+    .why-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.13); }
+    .why-icon { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue2)); margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #fff; }
+    .why-card h3 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+    .why-card p { font-size: 13.5px; color: #666; line-height: 1.7; }
+    @media (max-width: 900px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .why-grid { grid-template-columns: 1fr; } }
+
+    /* ══ PROCESS ══ */
+    .process-section { background: var(--dark); color: #fff; padding: 72px 0; }
+    .process-section .section-title h2 { color: #fff; }
+    .process-section .section-title p { color: #aaa; }
+    .process-steps { display: flex; gap: 0; position: relative; justify-content: space-between; }
+    .process-steps::before { content: ''; position: absolute; top: 35px; left: 8%; right: 8%; height: 2px; background: rgba(255,255,255,.12); }
+    .step { flex: 1; text-align: center; padding: 0 10px; position: relative; z-index: 1; }
+    .step-num { width: 70px; height: 70px; border-radius: 50%; background: var(--blue); border: 3px solid var(--blue2); margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: #fff; }
+    .step h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 13px; color: #aaa; line-height: 1.6; }
+    @media (max-width: 768px) { .process-steps { flex-direction: column; gap: 28px; } .process-steps::before { display: none; } }
+
+    /* ══ NEWS ══ */
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .news-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 14px rgba(0,0,0,.07); transition: .25s; }
+    .news-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.13); }
+    .news-thumb { height: 210px; overflow: hidden; }
+    .news-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .news-card:hover .news-thumb img { transform: scale(1.05); }
+    .news-body { padding: 18px 20px 22px; }
+    .news-meta { font-size: 12px; color: #aaa; margin-bottom: 8px; }
+    .news-meta span { color: var(--blue2); font-weight: 600; }
+    .news-card h4 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 10px; line-height: 1.4; }
+    .news-card p { font-size: 13px; color: #777; line-height: 1.6; }
+    .read-more { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--blue2); font-weight: 600; text-decoration: none; }
+    .read-more:hover { text-decoration: underline; }
+    @media (max-width: 900px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .news-grid { grid-template-columns: 1fr; } }
+
+    /* ══ REVIEWS ══ */
+    .reviews-section { background: var(--light); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .review-card { background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 3px 14px rgba(0,0,0,.07); position: relative; }
+    .review-card::before { content: '\201C'; font-size: 80px; color: var(--blue2); opacity: .1; position: absolute; top: 10px; left: 18px; font-family: Georgia, serif; line-height: 1; }
+    .reviewer { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+    .avatar-placeholder { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue2)); display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; font-weight: 700; flex-shrink: 0; }
+    .reviewer-info h4 { font-size: 15px; font-weight: 700; color: var(--dark); }
+    .reviewer-info p { font-size: 12.5px; color: #888; }
+    .stars { color: var(--gold); margin-bottom: 10px; font-size: 14px; }
+    blockquote { font-size: 14px; color: #555; line-height: 1.75; font-style: italic; }
+    @media (max-width: 700px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+    /* ══ PARTNERS ══ */
+    .partners-strip { background: #fff; padding: 48px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+    .partners-title { text-align: center; margin-bottom: 28px; font-size: 17px; font-weight: 700; color: var(--dark); }
+    .partners-logos { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; align-items: center; }
+    .partner-logo { width: 130px; height: 68px; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 8px; transition: .2s; }
+    .partner-logo img { max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(60%); transition: .2s; }
+    .partner-logo:hover { border-color: var(--blue2); box-shadow: 0 4px 12px rgba(0,89,193,.12); }
+    .partner-logo:hover img { filter: grayscale(0); }
+
+    /* ══ CTA BANNER ══ */
+    .cta-banner { background: linear-gradient(135deg, var(--blue) 0%, var(--blue2) 100%); padding: 72px 0; text-align: center; color: #fff; }
+    .cta-banner h2 { font-size: clamp(20px, 3.5vw, 34px); font-weight: 800; margin-bottom: 14px; }
+    .cta-banner p { font-size: 15px; opacity: .85; max-width: 540px; margin: 0 auto 30px; line-height: 1.7; }
+
+    /* ══ CONTACT ══ */
+    .contact-section { background: var(--light); padding: 72px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .form-group { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-control { padding: 13px 16px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; outline: none; transition: .2s; font-family: inherit; width: 100%; }
+    .form-control:focus { border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(0,89,193,.1); }
+    .contact-info-card { background: #fff; border-radius: 12px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,.07); height: fit-content; }
+    .contact-info-card h3 { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 24px; }
+    .info-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+    .info-icon { width: 42px; height: 42px; background: var(--light); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-icon i { color: var(--blue2); font-size: 15px; }
+    .info-item .label { font-weight: 700; font-size: 13.5px; color: var(--dark); margin-bottom: 3px; }
+    .info-item .value { font-size: 13.5px; color: #666; line-height: 1.5; }
+    .info-item .value.phone { font-size: 16px; color: var(--blue2); font-weight: 700; }
+    @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 32px; } .form-row { grid-template-columns: 1fr; } }
+
+    /* ══ FOOTER ══ */
+    footer { background: var(--dark); color: #bbb; padding: 60px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 36px; margin-bottom: 48px; }
+    footer h4 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--blue2); text-transform: uppercase; letter-spacing: .5px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .footer-logo img { height: 44px; filter: brightness(10); }
+    .footer-logo span { font-size: 20px; font-weight: 900; color: #fff; letter-spacing: 2px; }
+    .footer-about p { font-size: 13.5px; line-height: 1.8; color: #aaa; margin-bottom: 18px; }
+    .socials { display: flex; gap: 8px; }
+    .social-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); color: #ccc; display: flex; align-items: center; justify-content: center; font-size: 14px; text-decoration: none; transition: .2s; }
+    .social-btn:hover { background: var(--blue2); border-color: var(--blue2); color: #fff; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 9px; }
+    footer ul li a { color: #aaa; text-decoration: none; font-size: 13.5px; transition: .2s; display: flex; align-items: center; gap: 6px; }
+    footer ul li a::before { content: '›'; color: var(--blue2); font-size: 16px; }
+    footer ul li a:hover { color: #fff; padding-left: 4px; }
+    .footer-contact-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+    .footer-contact-row i { color: var(--blue2); font-size: 14px; margin-top: 3px; flex-shrink: 0; }
+    .footer-contact-row span { font-size: 13.5px; color: #aaa; line-height: 1.6; }
+    .newsletter-form { display: flex; margin-top: 12px; }
+    .newsletter-form input { flex: 1; padding: 10px 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-right: none; border-radius: 4px 0 0 4px; color: #fff; font-size: 13px; outline: none; }
+    .newsletter-form input::placeholder { color: #777; }
+    .newsletter-form button { padding: 10px 14px; background: var(--blue2); color: #fff; border: none; border-radius: 0 4px 4px 0; cursor: pointer; font-size: 13px; font-weight: 600; transition: .2s; }
+    .newsletter-form button:hover { background: #004ac2; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 18px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom p { font-size: 13px; color: #666; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: #666; text-decoration: none; font-size: 13px; transition: .2s; }
+    .footer-links a:hover { color: #fff; }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
+    @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; text-align: center; } }
+
+    /* ══ FLOATING ══ */
+    .floating { position: fixed; right: 16px; bottom: 76px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+    .float-btn { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; text-decoration: none; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.25); transition: .2s; }
+    .float-btn:hover { transform: scale(1.12); }
+    .float-btn.fb { background: #1877f2; }
+    .float-btn.zalo { background: #0068ff; }
+    .float-btn.call { background: var(--red); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.5)} 50%{box-shadow:0 0 0 10px rgba(192,57,43,0)} }
+    .scroll-top { position: fixed; right: 16px; bottom: 20px; z-index: 9999; width: 44px; height: 44px; border-radius: 50%; background: var(--blue); color: #fff; border: none; cursor: pointer; font-size: 17px; box-shadow: 0 4px 14px rgba(0,0,0,.2); transition: .2s; display: none; align-items: center; justify-content: center; }
+    .scroll-top.show { display: flex; }
+    .scroll-top:hover { background: var(--blue2); }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container inner">
+    <div class="left">
+      <span><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:5px"></i>Hiệp Thuận 3, Hát Môn, Hà Nội</span>
+      <a href="tel:0983616472"><i class="fas fa-phone-alt" style="color:var(--gold);margin-right:5px"></i>0983 616 472</a>
+      <a href="mailto:dodinhduy203@gmail.com"><i class="fas fa-envelope" style="color:var(--gold);margin-right:5px"></i>dodinhduy203@gmail.com</a>
+    </div>
+    <div class="right">
+      <a href="#" class="lang-btn">🇻🇳 VI</a>
+      <a href="#" class="lang-btn">🇯🇵 JP</a>
+      <a href="#" style="color:#4267B2"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+      <a href="#" style="color:#ff0000"><i class="fab fa-youtube"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <img src="images/logonew.png" alt="Katashi Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div style="display:none;width:48px;height:48px;background:var(--blue);border-radius:8px;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;flex-shrink:0">K</div>
+        <div class="logo-text">
+          <span>KATASHI</span>
+          <span>Xưởng Sản Xuất Cửa Nhôm</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#" class="active">Trang chủ</a></li>
+          <li><a href="#about">Giới thiệu</a></li>
+          <li>
+            <a href="#products">Sản phẩm ▾</a>
+            <ul class="dropdown">
+              <li><a href="#tab-cuanhom">Cửa Nhôm Katashi</a></li>
+              <li><a href="#tab-matdung">Hệ Mặt Dựng</a></li>
+              <li><a href="#tab-cuacuon">Cửa Cuốn Katashi</a></li>
+              <li><a href="#tab-phukien">Phụ Kiện</a></li>
+            </ul>
+          </li>
+          <li><a href="#services">Dịch vụ</a></li>
+          <li><a href="#news">Tin tức</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#">Trang chủ</a></li>
+      <li><a href="#about">Giới thiệu</a></li>
+      <li><a href="#products">Sản phẩm</a></li>
+      <ul class="sub">
+        <li><a href="#products">↳ Cửa Nhôm Katashi</a></li>
+        <li><a href="#products">↳ Hệ Mặt Dựng</a></li>
+        <li><a href="#products">↳ Cửa Cuốn Katashi</a></li>
+        <li><a href="#products">↳ Phụ Kiện</a></li>
+      </ul>
+      <li><a href="#services">Dịch vụ</a></li>
+      <li><a href="#news">Tin tức</a></li>
+      <li><a href="#contact">Liên hệ</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="slide">
+    <div class="slide-bg" style="background-image:url('images/banner.png')"></div>
+    <div class="slide-content">
+      <div class="slide-badge">Xưởng Sản Xuất Trực Tiếp</div>
+      <h1>XƯỞNG NHÔM KATASHI<br>CHẤT LƯỢNG CAO<br>GIÁ TẬN XƯỞNG</h1>
+      <h2>Chuyên sản xuất & lắp đặt cửa nhôm, cửa cuốn, hệ mặt dựng Katashi tại Hát Môn, Hà Nội</h2>
+      <a href="#products" class="btn btn-primary">Xem Sản Phẩm</a>
+      <a href="#contact" class="btn btn-outline-white">Báo Giá Ngay</a>
+    </div>
+  </div>
+</section>
+
+<!-- GIỚI THIỆU -->
+<section id="about">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-img-wrap">
+        <img src="images/banner/slide2.jpg" alt="Xưởng nhôm Katashi" style="width:100%;height:420px;object-fit:cover;border-radius:12px;" />
+        <div class="intro-year-badge">
+          <div class="num">10+</div>
+          <div class="lbl">Năm kinh nghiệm</div>
+        </div>
+      </div>
+      <div class="intro-text">
+        <div class="tag" style="display:inline-block;color:var(--blue2);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;">Giới thiệu</div>
+        <h2 style="margin-top:10px;">XƯỞNG NHÔM <span class="highlight">KATASHI</span></h2>
+        <div class="divider" style="margin:14px 0 20px;"></div>
+        <p>Katashi là xưởng sản xuất nhôm chuyên nghiệp tại Hát Môn, Hà Nội – chuyên sản xuất và lắp đặt cửa nhôm, cửa cuốn, hệ mặt dựng mang thương hiệu Katashi theo yêu cầu công trình.</p>
+        <p>Sản phẩm xuất thẳng từ xưởng đến tay khách hàng – <strong>không qua trung gian</strong>, đảm bảo giá tốt nhất. Cam kết <strong>bảo hành 10 năm</strong> và hỗ trợ kỹ thuật tận công trình.</p>
+        <div class="cert-grid">
+          <div class="cert-card"><img src="images/certs/cert1.png" alt="Chứng chỉ 1"><span>ISO 9001:2015</span></div>
+          <div class="cert-card"><img src="images/certs/cert2.png" alt="Chứng chỉ 2"><span>QCVN 16:2019</span></div>
+          <div class="cert-card"><img src="images/certs/cert3.png" alt="Chứng chỉ 3"><span>JIS Standard</span></div>
+          <div class="cert-card"><img src="images/certs/cert4.png" alt="Chứng chỉ 4"><span>Top Brand VN</span></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><div class="num">200+</div><div class="lbl">Công trình</div></div>
+          <div class="stat"><div class="num">10+</div><div class="lbl">Năm kinh nghiệm</div></div>
+          <div class="stat"><div class="num">Hà Nội</div><div class="lbl">& các tỉnh lân cận</div></div>
+          <div class="stat"><div class="num">99%</div><div class="lbl">Hài lòng</div></div>
+        </div>
+        <div style="margin-top:28px">
+          <a href="#contact" class="btn btn-primary">Liên Hệ Tư Vấn</a>
+          <a href="#products" class="btn btn-outline-blue" style="margin-left:12px">Xem Sản Phẩm</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SẢN PHẨM -->
+<section id="products" class="products-section">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag">Danh Mục Sản Phẩm</div>
+      <h2>SẢN PHẨM NHÔM KATASHI</h2>
+      <p>Đa dạng sản phẩm nhôm định hình cao cấp, đáp ứng mọi nhu cầu công trình dân dụng và công nghiệp.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="product-tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">Cửa Nhôm Katashi</button>
+      <button class="tab-btn" onclick="switchTab(1)">Hệ Mặt Dựng</button>
+      <button class="tab-btn" onclick="switchTab(2)">Cửa Cuốn Katashi</button>
+      <button class="tab-btn" onclick="switchTab(3)">Phụ Kiện</button>
+    </div>
+
+    <!-- Tab 0: Cửa Nhôm -->
+    <div class="tab-content active" id="tab0">
+      <div class="product-grid">
+        <a href="san-pham/chi-tiet/cua-so-mo-hat.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-so-mo-hat.jpg" alt="Cửa Sổ Mở Hất"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA SỔ MỞ HẤT</h4><p>Thiết kế mở hất, thông gió tốt, tiết kiệm không gian</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/cua-so-1-canh-quay.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-so-1-canh-quay.jpg" alt="Cửa Sổ 1 Cánh Quay"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA SỔ 1 CÁNH QUAY</h4><p>Cánh quay 90°, tiết kiệm không gian, dễ vệ sinh</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/cua-di-2-canh.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-di-2-canh.jpg" alt="Cửa Đi 2 Cánh Mở Quay"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA ĐI 2 CÁNH MỞ QUAY</h4><p>Cửa đôi sang trọng, chắc chắn, phù hợp nhà rộng</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/cua-di-1-canh.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-di-1-canh.jpg" alt="Cửa Đi 1 Cánh Mở Quay"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA ĐI 1 CÁNH MỞ QUAY</h4><p>Phổ biến, dễ lắp đặt, giá tốt, bền đẹp</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/cua-xep-truot.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-xep-truot.jpg" alt="Cửa Đi Xếp Trượt"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA ĐI XẾP TRƯỢT</h4><p>Xếp gọn, tối ưu không gian, phù hợp không gian mở</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/cua-mo-truot-2-canh.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-mo-truot-2-canh.jpg" alt="Cửa Đi Mở Trượt 2 Cánh"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA ĐI MỞ TRƯỢT 2 CÁNH</h4><p>Trượt êm ái, hiện đại, chống ồn tốt</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/cua-mo-quay.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-mo-quay.jpg" alt="Cửa Mở Quay"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA MỞ QUAY</h4><p>Thiết kế cổ điển, chịu lực tốt, độ bền cao</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/cua-di.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-di.jpg" alt="Cửa Đi Tiêu Chuẩn"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA ĐI TIÊU CHUẨN</h4><p>Đa năng, phù hợp mọi công trình dân dụng</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tab 1: Mặt Dựng -->
+    <div class="tab-content" id="tab1">
+      <div class="product-grid" style="grid-template-columns:repeat(4,1fr)">
+        <a href="san-pham/chi-tiet/mat-dung-stick.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/mat-dung-1.jpg" alt="Hệ Mặt Dựng 1"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>HỆ MẶT DỰNG 1</h4><p>Giải pháp mặt dựng hiện đại, phù hợp tòa nhà văn phòng</p><span class="product-tag">Curtain Wall</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/mat-dung-unitized.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/mat-dung-2.jpg" alt="Hệ Mặt Dựng 2"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>HỆ MẶT DỰNG 2</h4><p>Chịu lực cao, cách âm cách nhiệt tốt</p><span class="product-tag">Curtain Wall</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/mat-dung-spider.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/mat-dung-3.jpg" alt="Hệ Mặt Dựng 3"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>HỆ MẶT DỰNG 3</h4><p>Phù hợp tòa nhà cao tầng, tiêu chuẩn quốc tế</p><span class="product-tag">Curtain Wall</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/mat-dung-kinh.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/mat-dung-kinh.jpg" alt="Mặt Dựng Kính"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>MẶT DỰNG KÍNH</h4><p>Trong suốt, sang trọng, thẩm mỹ hiện đại</p><span class="product-tag">Glass Curtain Wall</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tab 2: Cửa Cuốn -->
+    <div class="tab-content" id="tab2">
+      <div class="product-grid" style="grid-template-columns:repeat(4,1fr)">
+        <a href="san-pham/chi-tiet/cua-cuon-tam-lien.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-cuon-tam-lien.jpg" alt="Cửa Cuốn Tấm Liền"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA CUỐN TẤM LIỀN</h4><p>Bền bỉ, chống trộm tốt, phù hợp kho xưởng</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/cua-cuon-song-ngang.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-cuon-song-ngang.jpg" alt="Cửa Cuốn Song Ngang"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA CUỐN SONG NGANG</h4><p>Thông gió tốt, thẩm mỹ cao, dễ vệ sinh</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/cua-cuon-nan-kin.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-cuon-nan-kin.jpg" alt="Cửa Cuốn Nan Kín"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CUỐN NHÔM NAN KÍN</h4><p>Cách âm, cách nhiệt tốt, an toàn cao</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/cua-cuon-khe-thoang.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/cua-cuon-khe-thoang.jpg" alt="Cửa Cuốn Khe Thoáng"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>CỬA CUỐN KHE THOÁNG</h4><p>Thoáng khí, nhẹ nhàng, phù hợp cửa hàng</p><span class="product-tag">Nhôm tiêu chuẩn Nhật</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tab 3: Phụ Kiện -->
+    <div class="tab-content" id="tab3">
+      <div class="product-grid">
+        <a href="san-pham/chi-tiet/ban-le-xingfa-2d.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/ban-le-xingfa-2d.jpg" alt="Bản Lề Xingfa 2D"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>BẢN LỀ XINGFA 2D</h4><p>Bản lề điều chỉnh 2 chiều, chịu tải tốt</p><span class="product-tag">Phụ kiện cao cấp</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/ban-le-xingfa-4d.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/ban-le-xingfa-4d.jpg" alt="Bản Lề Xingfa 4D"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>BẢN LỀ XINGFA 4D</h4><p>Điều chỉnh 4 chiều, lắp đặt chính xác</p><span class="product-tag">Phụ kiện cao cấp</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/tay-nam-kado.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/tay-nam-kado.jpg" alt="Tay Nắm KADO"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>TAY NẮM KADO</h4><p>Tay nắm cao cấp thương hiệu KADO nhập khẩu</p><span class="product-tag">Phụ kiện cao cấp</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/tay-nam-mado.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/tay-nam-mado.jpg" alt="Tay Nắm MADO"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>TAY NẮM MADO</h4><p>Tay nắm nhập khẩu thương hiệu MADO</p><span class="product-tag">Phụ kiện cao cấp</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/thanh-chong-gio.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/phu-kien-5.jpg" alt="Phụ Kiện 5"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>THANH CHỐNG GIÓ</h4><p>Chống gió bão hiệu quả, an toàn cao</p><span class="product-tag">Phụ kiện cao cấp</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/gioang-cao-su.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/phu-kien-6.jpg" alt="Phụ Kiện 6"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>GIOĂNG CAO SU</h4><p>Gioăng kín nước, cách âm, chống bụi</p><span class="product-tag">Phụ kiện cao cấp</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/thanh-truot.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/phu-kien-7.jpg" alt="Phụ Kiện 7"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>THANH TRƯỢT</h4><p>Hệ thống trượt êm ái, bền theo thời gian</p><span class="product-tag">Phụ kiện cao cấp</span></div>
+        </a>
+        <a href="san-pham/chi-tiet/vit-dai-oc.html" class="product-card">
+          <div class="img-wrap"><img src="images/sanpham/phu-kien-8.jpg" alt="Phụ Kiện 8"><div class="overlay"><span>Xem chi tiết</span></div></div>
+          <div class="info"><h4>VÍT & ĐAI ỐC INOX</h4><p>Bộ vít inox chống gỉ, đa kích thước</p><span class="product-tag">Phụ kiện cao cấp</span></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="text-center" style="margin-top:40px">
+      <a href="#contact" class="btn btn-primary">Xem Tất Cả Sản Phẩm</a>
+    </div>
+  </div>
+</section>
+
+<!-- TẠI SAO CHỌN CHÚNG TÔI -->
+<section id="services">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag">Tại Sao Chọn Chúng Tôi</div>
+      <h2>CAM KẾT CỦA XƯỞNG KATASHI</h2>
+      <p>Sản xuất trực tiếp tại xưởng, giao hàng tận nơi, bảo hành dài hạn – mua thẳng từ xưởng, không qua trung gian.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-industry"></i></div>
+        <h3>Sản Xuất Tại Xưởng</h3>
+        <p>Tự sản xuất từ A đến Z tại xưởng Hát Môn – kiểm soát chất lượng 100%, giá tốt hơn đại lý.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Bảo Hành 10 Năm</h3>
+        <p>Tự tin vào sản phẩm tự sản xuất – bảo hành 10 năm, hỗ trợ kỹ thuật suốt vòng đời sản phẩm.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-tools"></i></div>
+        <h3>Lắp Đặt Chuyên Nghiệp</h3>
+        <p>Đội thi công của xưởng trực tiếp lắp đặt – nhanh, đúng kỹ thuật, hỗ trợ tận công trình.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-tag"></i></div>
+        <h3>Giá Tận Xưởng</h3>
+        <p>Mua thẳng từ nơi sản xuất, không qua trung gian – tiết kiệm 15–30% so với mua qua đại lý.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUY TRÌNH SẢN XUẤT -->
+<section id="process" class="process-section">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag" style="color:#8ab4f8">Quy Trình</div>
+      <h2>QUY TRÌNH SẢN XUẤT TẠI XƯỞNG</h2>
+      <p>Khép kín từ nguyên liệu đến thành phẩm – kiểm soát chất lượng từng công đoạn</p>
+      <div class="divider"></div>
+    </div>
+    <div class="process-steps">
+      <div class="step"><div class="step-num">01</div><h4>Nhập Nguyên Liệu</h4><p>Nhôm thỏi và vật liệu đầu vào được kiểm tra thành phần kỹ trước khi đưa vào sản xuất</p></div>
+      <div class="step"><div class="step-num">02</div><h4>Gia Công Cắt – Khoan</h4><p>Cắt, khoan, phay theo bản vẽ kỹ thuật của từng công trình, đảm bảo độ chính xác cao</p></div>
+      <div class="step"><div class="step-num">03</div><h4>Lắp Ráp Phụ Kiện</h4><p>Lắp bản lề, tay nắm, gioăng cao su, thanh trượt theo đúng tiêu chuẩn kỹ thuật xưởng</p></div>
+      <div class="step"><div class="step-num">04</div><h4>Hoàn Thiện Bề Mặt</h4><p>Sơn tĩnh điện màu sắc theo yêu cầu, bền màu trên 15 năm trong điều kiện ngoài trời</p></div>
+      <div class="step"><div class="step-num">05</div><h4>Kiểm Tra & Xuất Xưởng</h4><p>100% sản phẩm được kiểm tra kích thước, độ kín, thao tác đóng mở trước khi giao hàng</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIN TỨC -->
+<section id="news">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag">Tin Tức & Sự Kiện</div>
+      <h2>TIN TỨC MỚI NHẤT</h2>
+      <p>Cập nhật thông tin về sản phẩm, công trình mới và hoạt động của xưởng nhôm Katashi.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-thumb"><img src="images/news/news1.jpg" alt="Tin tức 1"></div>
+        <div class="news-body">
+          <div class="news-meta">01 Tháng 06, 2025 · <span>Thị Trường</span></div>
+          <h4>Xu hướng cửa nhôm 2025: Thiết kế tối giản, màu sắc đa dạng</h4>
+          <p>Thị trường cửa nhôm năm 2025 chứng kiến xu hướng rõ rệt về thiết kế tối giản, profile mỏng và bảng màu phong phú hơn...</p>
+          <a href="#" class="read-more">Đọc thêm →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb"><img src="images/news/news2.jpg" alt="Tin tức 2"></div>
+        <div class="news-body">
+          <div class="news-meta">15 Tháng 05, 2025 · <span>Xưởng</span></div>
+          <h4>Xưởng Katashi nâng cấp dây chuyền gia công – tăng năng suất 30%</h4>
+          <p>Đầu tư máy cắt CNC và bàn khoan tự động giúp xưởng rút ngắn thời gian sản xuất mà vẫn đảm bảo độ chính xác...</p>
+          <a href="#" class="read-more">Đọc thêm →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb"><img src="images/news/news3.jpg" alt="Tin tức 3"></div>
+        <div class="news-body">
+          <div class="news-meta">10 Tháng 04, 2025 · <span>Công Trình</span></div>
+          <h4>Hoàn thành lắp đặt hệ cửa nhôm cho khu biệt thự sinh thái tại Hòa Bình</h4>
+          <p>Xưởng Katashi vừa bàn giao 120 bộ cửa nhôm hệ trượt và cửa đi cho dự án biệt thự cao cấp, đúng tiến độ 3 tuần...</p>
+          <a href="#" class="read-more">Đọc thêm →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb"><img src="images/news/news4.jpg" alt="Tin tức 4"></div>
+        <div class="news-body">
+          <div class="news-meta">20 Tháng 03, 2025 · <span>Sản Phẩm</span></div>
+          <h4>Ra mắt dòng cửa nhôm Katashi hệ phố – giá tốt, lắp đặt nhanh</h4>
+          <p>Dòng cửa mới thiết kế dành riêng cho nhà phố và căn hộ, profile gọn, thi công trong ngày, giá tận xưởng...</p>
+          <a href="#" class="read-more">Đọc thêm →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb"><img src="images/news/news5.jpg" alt="Tin tức 5"></div>
+        <div class="news-body">
+          <div class="news-meta">05 Tháng 03, 2025 · <span>Kỹ Thuật</span></div>
+          <h4>Hướng dẫn bảo trì cửa nhôm đúng cách để tăng tuổi thọ 20+ năm</h4>
+          <p>Một số lưu ý kỹ thuật từ xưởng Katashi giúp cửa nhôm luôn vận hành trơn tru, không bị kẹt hay rỉ phụ kiện...</p>
+          <a href="#" class="read-more">Đọc thêm →</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-thumb"><img src="images/news/news6.jpg" alt="Tin tức 6"></div>
+        <div class="news-body">
+          <div class="news-meta">10 Tháng 02, 2025 · <span>Tư Vấn</span></div>
+          <h4>So sánh cửa nhôm và cửa uPVC: Loại nào phù hợp với nhà bạn?</h4>
+          <p>Cửa nhôm hay uPVC đều có ưu điểm riêng. Bài viết này giúp bạn chọn đúng loại theo nhu cầu thực tế và ngân sách...</p>
+          <a href="#" class="read-more">Đọc thêm →</a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:40px">
+      <a href="#" class="btn btn-primary">Xem Tất Cả Tin Tức</a>
+    </div>
+  </div>
+</section>
+
+<!-- ĐÁNH GIÁ KHÁCH HÀNG -->
+<section id="reviews" class="reviews-section">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag">Khách Hàng Nói Gì</div>
+      <h2>ĐÁNH GIÁ TỪ KHÁCH HÀNG</h2>
+      <p>Hàng trăm khách hàng và nhà thầu đã tin tưởng đặt cửa nhôm Katashi cho công trình của mình.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="reviewer">
+          <div class="avatar-placeholder">J</div>
+          <div class="reviewer-info"><h4>Jony Nguyễn</h4><p>Nhà thầu xây dựng, Hà Nội</p></div>
+        </div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <blockquote>"Sản phẩm xưởng Katashi chất lượng tốt, giao đúng kích thước như đặt. Quan trọng là giá mua thẳng xưởng rẻ hơn nhiều so với mua đại lý. Đã hợp tác 3 năm nay, rất hài lòng."</blockquote>
+      </div>
+      <div class="review-card">
+        <div class="reviewer">
+          <div class="avatar-placeholder">N</div>
+          <div class="reviewer-info"><h4>Miss Nguyệt</h4><p>Kiến trúc sư, Hà Nội</p></div>
+        </div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <blockquote>"Xưởng nhận làm theo bản vẽ riêng của tôi, kích thước chính xác tuyệt đối. Màu sắc sơn tĩnh điện đồng đều đẹp, không bị bong tróc sau 2 năm dùng ngoài trời."</blockquote>
+      </div>
+      <div class="review-card">
+        <div class="reviewer">
+          <div class="avatar-placeholder">H</div>
+          <div class="reviewer-info"><h4>Mr. Hoàng</h4><p>Chủ nhà, Hà Đông</p></div>
+        </div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <blockquote>"Nhà tôi làm toàn bộ cửa ở đây, từ cửa sổ đến cửa chính. Đội lắp đặt làm nhanh, gọn gàng, không phải lo dọn dẹp. Giá rẻ hơn chỗ khác mà chất lượng lại tốt hơn."</blockquote>
+      </div>
+      <div class="review-card">
+        <div class="reviewer">
+          <div class="avatar-placeholder">D</div>
+          <div class="reviewer-info"><h4>Mr. Dũng</h4><p>Chủ công trình, Bắc Ninh</p></div>
+        </div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <blockquote>"Sau 5 năm dùng cửa của xưởng, vẫn mở đóng êm, sơn không bong, không gỉ. Lần này làm nhà mới tôi lại tiếp tục đặt Katashi, không cần tìm chỗ khác nữa."</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ĐỐI TÁC -->
+<div class="partners-strip">
+  <div class="container">
+    <div class="partners-title">ĐỐI TÁC & KHÁCH HÀNG TIÊU BIỂU</div>
+    <div class="partners-logos">
+      <div class="partner-logo"><img src="images/partners/partner1.jpg" alt="Đối tác 1"></div>
+      <div class="partner-logo"><img src="images/partners/partner2.jpg" alt="Đối tác 2"></div>
+      <div class="partner-logo"><img src="images/partners/partner3.jpg" alt="Đối tác 3"></div>
+      <div class="partner-logo"><img src="images/partners/partner4.jpg" alt="Đối tác 4"></div>
+      <div class="partner-logo"><img src="images/partners/partner5.jpg" alt="Đối tác 5"></div>
+      <div class="partner-logo"><img src="images/partners/partner6.jpg" alt="Đối tác 6"></div>
+      <div class="partner-logo"><img src="images/partners/partner7.jpg" alt="Đối tác 7"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container">
+    <h2>Sẵn Sàng Đặt Cửa Tại Xưởng Katashi?</h2>
+    <p>Liên hệ ngay để được khảo sát miễn phí, báo giá trong ngày – giao hàng tận công trình.</p>
+    <a href="tel:0983616472" class="btn btn-white"><i class="fas fa-phone-alt" style="margin-right:8px"></i>Gọi Ngay: 0983 616 472</a>
+    <a href="#contact" class="btn btn-outline-white">Gửi Yêu Cầu Báo Giá</a>
+  </div>
+</div>
+
+<!-- LIÊN HỆ -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-title">
+      <div class="tag">Liên Hệ</div>
+      <h2>LIÊN HỆ VỚI CHÚNG TÔI</h2>
+      <p>Điền thông tin bên dưới, chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <form class="form-group" onsubmit="return false">
+        <div class="form-row">
+          <input class="form-control" type="text" placeholder="Họ và tên *" required>
+          <input class="form-control" type="tel" placeholder="Số điện thoại *" required>
+        </div>
+        <input class="form-control" type="email" placeholder="Địa chỉ Email">
+        <select class="form-control">
+          <option value="">-- Chọn sản phẩm quan tâm --</option>
+          <option>Cửa Nhôm Katashi</option>
+          <option>Hệ Mặt Dựng</option>
+          <option>Cửa Cuốn Katashi</option>
+          <option>Phụ Kiện</option>
+        </select>
+        <textarea class="form-control" rows="5" placeholder="Nội dung yêu cầu, địa chỉ công trình..."></textarea>
+        <div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane" style="margin-right:8px"></i>Gửi Yêu Cầu</button>
+        </div>
+      </form>
+      <div class="contact-info-card">
+        <h3>Thông Tin Liên Hệ</h3>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-building"></i></div>
+          <div><div class="label">Địa Chỉ Cửa Hàng</div><div class="value">Hiệp Thuận 3, Hát Môn, Hà Nội</div></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-store"></i></div>
+          <div><div class="label">Khu Vực</div><div class="value">Hát Môn, Hà Nội</div></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+          <div><div class="label">Điện Thoại</div><div class="value phone">0983 616 472</div></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="label">Email</div><div class="value">dodinhduy203@gmail.com</div></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><i class="fas fa-clock"></i></div>
+          <div><div class="label">Giờ làm việc</div><div class="value">Thứ 2 – Thứ 7: 7:30 – 17:30</div></div>
+        </div>
+        <div class="socials" style="margin-top:20px">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logonew.png" alt="Katashi" onerror="this.style.display='none'">
+          <span>KATASHI</span>
+        </div>
+        <h4>Xưởng Nhôm Katashi</h4>
+        <p class="footer-about" style="font-size:13.5px;line-height:1.8;color:#aaa;margin-bottom:18px;">Xưởng sản xuất và lắp đặt cửa nhôm, cửa cuốn, hệ mặt dựng Katashi tại Hát Môn, Hà Nội. Sản xuất trực tiếp – giá tốt – bảo hành 10 năm.</p>
+        <div class="socials">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Sản Phẩm</h4>
+        <ul>
+          <li><a href="#">Cửa Nhôm Katashi</a></li>
+          <li><a href="#">Hệ Mặt Dựng</a></li>
+          <li><a href="#">Cửa Cuốn Katashi</a></li>
+          <li><a href="#">Phụ Kiện Nhôm</a></li>
+          <li><a href="#">Nhôm Định Hình</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hỗ Trợ</h4>
+        <ul>
+          <li><a href="#">Hướng Dẫn Mua Hàng</a></li>
+          <li><a href="#">Bảo Hành Sản Phẩm</a></li>
+          <li><a href="#">Phương Thức Thanh Toán</a></li>
+          <li><a href="#">Chính Sách Giao Hàng</a></li>
+          <li><a href="#">Tuyển Dụng</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Liên Hệ</h4>
+        <div class="footer-contact-row"><i class="fas fa-phone-alt"></i><span>0983 616 472</span></div>
+        <div class="footer-contact-row"><i class="fas fa-envelope"></i><span>dodinhduy203@gmail.com</span></div>
+        <div class="footer-contact-row"><i class="fas fa-map-marker-alt"></i><span>Hiệp Thuận 3, Hát Môn, Hà Nội</span></div>
+        <div style="margin-top:18px">
+          <div style="font-size:13px;color:#aaa;margin-bottom:8px">Đăng ký nhận tin tức:</div>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Email của bạn...">
+            <button>Đăng Ký</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2025 by KATASHI. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Điều khoản</a>
+        <a href="#">Bảo mật</a>
+        <a href="#">Sơ đồ trang</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating">
+  <a href="#" class="float-btn fb" title="Facebook Messenger"><i class="fab fa-facebook-messenger"></i></a>
+  <a href="tel:0983616472" class="float-btn zalo" title="Zalo"><i class="fas fa-comments"></i></a>
+  <a href="tel:0983616472" class="float-btn call" title="Gọi ngay"><i class="fas fa-phone-alt"></i></a>
+</div>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script>
+  // ── TABS ──
+  function switchTab(n) {
+    document.querySelectorAll('.tab-content').forEach((t, i) => t.classList.toggle('active', i === n));
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === n));
+  }
+
+  // Link tabs from dropdown
+  document.querySelectorAll('a[href="#tab-cuanhom"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); switchTab(0); document.getElementById('products').scrollIntoView({behavior:'smooth'}); }));
+  document.querySelectorAll('a[href="#tab-matdung"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); switchTab(1); document.getElementById('products').scrollIntoView({behavior:'smooth'}); }));
+  document.querySelectorAll('a[href="#tab-cuacuon"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); switchTab(2); document.getElementById('products').scrollIntoView({behavior:'smooth'}); }));
+  document.querySelectorAll('a[href="#tab-phukien"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); switchTab(3); document.getElementById('products').scrollIntoView({behavior:'smooth'}); }));
+
+  // ── HAMBURGER ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  // Close on link click
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  }));
+
+  // ── SCROLL-TOP ──
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => scrollBtn.classList.toggle('show', window.scrollY > 400));
+
+  // ── ACTIVE NAV on scroll ──
+  const sections = document.querySelectorAll('section[id], div[id="home"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    document.querySelectorAll('nav ul > li > a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current || (current === 'home' && a.getAttribute('href') === '#'));
+    });
+  });
+</script>
+</body>
+</html>

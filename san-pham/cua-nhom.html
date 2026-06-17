@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cửa Nhôm Katashi - Nhôm Tiêu Chuẩn Nhật</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../style-common.css" />
+  <style>
+    .page-hero { background: linear-gradient(135deg,#003f8a 0%,#0059c1 100%); color:#fff; padding:60px 0 40px; text-align:center; }
+    .page-hero h1 { font-size:clamp(24px,4vw,40px); font-weight:900; margin-bottom:10px; }
+    .page-hero p { font-size:16px; opacity:.85; max-width:540px; margin:0 auto 20px; }
+    .breadcrumb { display:flex; gap:8px; align-items:center; justify-content:center; font-size:13px; opacity:.75; flex-wrap:wrap; }
+    .breadcrumb a { color:#fff; text-decoration:none; }
+    .breadcrumb a:hover { text-decoration:underline; }
+
+    .products-wrap { padding:60px 0; }
+    .filter-bar { display:flex; gap:10px; margin-bottom:36px; flex-wrap:wrap; }
+    .filter-btn { padding:8px 18px; border:1px solid #ddd; border-radius:20px; background:#fff; cursor:pointer; font-size:13.5px; color:#555; font-weight:500; transition:.2s; }
+    .filter-btn.active,.filter-btn:hover { background:var(--blue2); color:#fff; border-color:var(--blue2); }
+
+    .products-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+    .product-card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 18px rgba(0,0,0,.08); transition:.25s; text-decoration:none; color:inherit; display:block; }
+    .product-card:hover { transform:translateY(-6px); box-shadow:0 14px 36px rgba(0,0,0,.15); }
+    .product-card .thumb { height:210px; overflow:hidden; position:relative; background:#eef2f7; }
+    .product-card .thumb img { width:100%;height:100%;object-fit:cover; transition:transform .4s; }
+    .product-card:hover .thumb img { transform:scale(1.06); }
+    .product-card .badge-new { position:absolute;top:12px;left:12px;background:var(--gold);color:#1a1a2e;font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px; }
+    .product-card .body { padding:16px 18px 20px; }
+    .product-card h3 { font-size:14.5px;font-weight:700;color:var(--dark);margin-bottom:6px;line-height:1.4; }
+    .product-card p { font-size:13px;color:#777;line-height:1.6;margin-bottom:12px; }
+    .product-card .meta { display:flex;justify-content:space-between;align-items:center; }
+    .product-card .tag { font-size:11px;font-weight:600;color:var(--blue2);background:var(--light);padding:3px 9px;border-radius:3px; }
+    .product-card .link { font-size:13px;font-weight:600;color:var(--blue2); }
+
+    .specs-section { background:var(--light); padding:60px 0; }
+    .specs-grid { display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start; }
+    .spec-table { background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.07); }
+    .spec-table table { width:100%;border-collapse:collapse; }
+    .spec-table th { background:var(--blue);color:#fff;padding:13px 18px;font-size:14px;text-align:left; }
+    .spec-table td { padding:12px 18px;font-size:13.5px;border-bottom:1px solid #f0f0f0;color:#444; }
+    .spec-table tr:last-child td { border:none; }
+    .spec-table tr:nth-child(even) td { background:#fafcff; }
+    .spec-img { border-radius:10px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.1); }
+    .spec-img img { width:100%;object-fit:cover; }
+
+    @media(max-width:900px){ .products-grid{grid-template-columns:repeat(2,1fr);} .specs-grid{grid-template-columns:1fr;} }
+    @media(max-width:480px){ .products-grid{grid-template-columns:1fr 1fr;gap:12px;} }
+  </style>
+</head>
+<body>
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container inner">
+    <div class="left">
+      <span><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:5px"></i>Hiệp Thuận 3, Hát Môn, Hà Nội</span>
+      <a href="tel:0983616472"><i class="fas fa-phone-alt" style="color:var(--gold);margin-right:5px"></i>0983 616 472</a>
+    </div>
+    <div class="right">
+      <a href="../index.html"><i class="fas fa-home"></i> Trang chủ</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../images/logonew.png" alt="Katashi" onerror="this.style.display='none'">
+        <div class="logo-text"><span>KATASHI</span><span>Nhôm Tiêu Chuẩn Nhật</span></div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li><a href="../index.html#about">Giới thiệu</a></li>
+          <li><a href="#" class="active">Sản phẩm ▾</a>
+            <ul class="dropdown">
+              <li><a href="cua-nhom.html">Cửa Nhôm Katashi</a></li>
+              <li><a href="mat-dung.html">Hệ Mặt Dựng</a></li>
+              <li><a href="cua-cuon.html">Cửa Cuốn Katashi</a></li>
+              <li><a href="phu-kien.html">Phụ Kiện</a></li>
+            </ul>
+          </li>
+          <li><a href="../index.html#news">Tin tức</a></li>
+          <li><a href="../index.html#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="../index.html">Trang chủ</a></li>
+      <li><a href="cua-nhom.html">Cửa Nhôm Katashi</a></li>
+      <li><a href="mat-dung.html">Hệ Mặt Dựng</a></li>
+      <li><a href="cua-cuon.html">Cửa Cuốn Katashi</a></li>
+      <li><a href="phu-kien.html">Phụ Kiện</a></li>
+      <li><a href="../index.html#contact">Liên hệ</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Trang chủ</a><span>/</span><span>Cửa Nhôm Katashi</span></div>
+    <h1 style="margin-top:16px">CỬA NHÔM KATASHI</h1>
+    <p>Hệ thống cửa nhôm định hình cao cấp, sản xuất theo tiêu chuẩn Nhật Bản – bền đẹp, cách âm, chống thấm hoàn hảo.</p>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-wrap">
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter-btn active">Tất Cả</button>
+      <button class="filter-btn">Cửa Sổ</button>
+      <button class="filter-btn">Cửa Đi</button>
+      <button class="filter-btn">Cửa Trượt</button>
+    </div>
+    <div class="products-grid">
+
+      <a href="chi-tiet/cua-so-mo-hat.html" class="product-card">
+        <div class="thumb">
+          <img src="../images/sanpham/cua-so-mo-hat.jpg" alt="Cửa Sổ Mở Hất">
+          <span class="badge-new">Bán Chạy</span>
+        </div>
+        <div class="body">
+          <h3>CỬA SỔ MỞ HẤT</h3>
+          <p>Thiết kế mở hất linh hoạt, thông gió tốt, tiết kiệm không gian trong nhà.</p>
+          <div class="meta"><span class="tag">Cửa Sổ</span><span class="link">Xem chi tiết →</span></div>
+        </div>
+      </a>
+
+      <a href="chi-tiet/cua-so-1-canh-quay.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/cua-so-1-canh-quay.jpg" alt="Cửa Sổ 1 Cánh Quay"></div>
+        <div class="body">
+          <h3>CỬA SỔ 1 CÁNH QUAY</h3>
+          <p>Cánh quay 90°, dễ vệ sinh, phù hợp phòng ngủ, phòng bếp các căn hộ hiện đại.</p>
+          <div class="meta"><span class="tag">Cửa Sổ</span><span class="link">Xem chi tiết →</span></div>
+        </div>
+      </a>
+
+      <a href="chi-tiet/cua-di-2-canh.html" class="product-card">
+        <div class="thumb">
+          <img src="../images/sanpham/cua-di-2-canh.jpg" alt="Cửa Đi 2 Cánh Mở Quay">
+          <span class="badge-new">Phổ Biến</span>
+        </div>
+        <div class="body">
+          <h3>CỬA ĐI 2 CÁNH MỞ QUAY</h3>
+          <p>Cửa đôi sang trọng, chắc chắn, phù hợp cửa chính, phòng khách diện tích lớn.</p>
+          <div class="meta"><span class="tag">Cửa Đi</span><span class="link">Xem chi tiết →</span></div>
+        </div>
+      </a>
+
+      <a href="chi-tiet/cua-di-1-canh.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/cua-di-1-canh.jpg" alt="Cửa Đi 1 Cánh Mở Quay"></div>
+        <div class="body">
+          <h3>CỬA ĐI 1 CÁNH MỞ QUAY</h3>
+          <p>Phổ biến, dễ lắp đặt, tiết kiệm chi phí, phù hợp mọi loại không gian.</p>
+          <div class="meta"><span class="tag">Cửa Đi</span><span class="link">Xem chi tiết →</span></div>
+        </div>
+      </a>
+
+      <a href="chi-tiet/cua-xep-truot.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/cua-xep-truot.jpg" alt="Cửa Đi Xếp Trượt"></div>
+        <div class="body">
+          <h3>CỬA ĐI XẾP TRƯỢT</h3>
+          <p>Xếp gọn hoàn toàn, tối ưu không gian mở, lý tưởng cho ban công, sân thượng.</p>
+          <div class="meta"><span class="tag">Cửa Trượt</span><span class="link">Xem chi tiết →</span></div>
+        </div>
+      </a>
+
+      <a href="chi-tiet/cua-mo-truot-2-canh.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/cua-mo-truot-2-canh.jpg" alt="Cửa Mở Trượt 2 Cánh"></div>
+        <div class="body">
+          <h3>CỬA ĐI MỞ TRƯỢT 2 CÁNH</h3>
+          <p>Trượt êm ái, hiện đại, chống ồn tốt, đẹp và tiện lợi cho mọi không gian.</p>
+          <div class="meta"><span class="tag">Cửa Trượt</span><span class="link">Xem chi tiết →</span></div>
+        </div>
+      </a>
+
+      <a href="chi-tiet/cua-mo-quay.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/cua-mo-quay.jpg" alt="Cửa Mở Quay"></div>
+        <div class="body">
+          <h3>CỬA MỞ QUAY</h3>
+          <p>Thiết kế cổ điển, chịu lực tốt, độ bền cao, phù hợp công trình biệt thự.</p>
+          <div class="meta"><span class="tag">Cửa Đi</span><span class="link">Xem chi tiết →</span></div>
+        </div>
+      </a>
+
+      <a href="chi-tiet/cua-di.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/cua-di.jpg" alt="Cửa Đi Tiêu Chuẩn"></div>
+        <div class="body">
+          <h3>CỬA ĐI TIÊU CHUẨN</h3>
+          <p>Đa năng, phù hợp mọi công trình dân dụng, giá cả hợp lý.</p>
+          <div class="meta"><span class="tag">Cửa Đi</span><span class="link">Xem chi tiết →</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- THÔNG SỐ KỸ THUẬT -->
+<section class="specs-section">
+  <div class="container">
+    <div class="section-title" style="text-align:center;margin-bottom:40px">
+      <div class="tag">Thông Số</div>
+      <h2>THÔNG SỐ KỸ THUẬT CHUNG</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="specs-grid">
+      <div class="spec-table">
+        <table>
+          <tr><th colspan="2">Thông Số Kỹ Thuật Nhôm Định Hình</th></tr>
+          <tr><td>Vật liệu</td><td>Nhôm hợp kim 6063-T5 / 6061-T6</td></tr>
+          <tr><td>Độ dày thanh nhôm</td><td>1.2mm – 2.0mm (tùy dòng sản phẩm)</td></tr>
+          <tr><td>Bề mặt xử lý</td><td>Sơn tĩnh điện / Anodize / Gỗ vân</td></tr>
+          <tr><td>Màu sắc</td><td>Trắng, nâu, xám, đen, vàng đồng, vân gỗ</td></tr>
+          <tr><td>Độ bền màu</td><td>Trên 15 năm không phai màu</td></tr>
+          <tr><td>Kích thước chuẩn</td><td>Theo yêu cầu, tối đa W2400 × H2400mm</td></tr>
+          <tr><td>Kính lắp đi kèm</td><td>Kính cường lực 5mm / 8mm / kính hộp</td></tr>
+          <tr><td>Chịu gió</td><td>Cấp 12 (theo tiêu chuẩn TCVN)</td></tr>
+          <tr><td>Chống thấm</td><td>Cấp 9E theo EN 12208</td></tr>
+          <tr><td>Bảo hành</td><td>10 năm kết cấu nhôm</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="spec-img" style="margin-bottom:20px">
+          <img src="../images/sanpham/cua-di-2-canh.jpg" alt="Cửa nhôm Katashi" style="width:100%;height:240px;object-fit:cover;border-radius:10px;">
+        </div>
+        <div style="background:#fff;border-radius:10px;padding:24px;box-shadow:0 3px 14px rgba(0,0,0,.07)">
+          <h4 style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:16px">Ưu Điểm Nổi Bật</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+            <li style="display:flex;gap:10px;align-items:flex-start"><i class="fas fa-check-circle" style="color:var(--blue2);margin-top:2px;flex-shrink:0"></i><span style="font-size:14px;color:#555">Nhôm hợp kim cao cấp nhập khẩu từ Nhật Bản, độ cứng cao</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><i class="fas fa-check-circle" style="color:var(--blue2);margin-top:2px;flex-shrink:0"></i><span style="font-size:14px;color:#555">Cách âm hiệu quả, giảm tiếng ồn lên đến 45dB</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><i class="fas fa-check-circle" style="color:var(--blue2);margin-top:2px;flex-shrink:0"></i><span style="font-size:14px;color:#555">Chống thấm nước tốt, phù hợp thời tiết nhiệt đới</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><i class="fas fa-check-circle" style="color:var(--blue2);margin-top:2px;flex-shrink:0"></i><span style="font-size:14px;color:#555">Sơn tĩnh điện bền màu trên 15 năm, không gỉ sét</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><i class="fas fa-check-circle" style="color:var(--blue2);margin-top:2px;flex-shrink:0"></i><span style="font-size:14px;color:#555">Đa dạng mẫu mã, màu sắc, phù hợp mọi phong cách</span></li>
+            <li style="display:flex;gap:10px;align-items:flex-start"><i class="fas fa-check-circle" style="color:var(--blue2);margin-top:2px;flex-shrink:0"></i><span style="font-size:14px;color:#555">Bảo hành 10 năm, dịch vụ hậu mãi tận tâm</span></li>
+          </ul>
+          <a href="../index.html#contact" class="btn btn-primary" style="margin-top:20px;display:inline-block">Yêu Cầu Báo Giá</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div style="background:linear-gradient(135deg,var(--blue),var(--blue2));padding:50px 0;text-align:center;color:#fff">
+  <div class="container">
+    <h2 style="font-size:clamp(20px,3vw,30px);font-weight:800;margin-bottom:12px">Cần Tư Vấn Miễn Phí?</h2>
+    <p style="opacity:.85;margin-bottom:24px;font-size:15px">Gọi ngay để được tư vấn kỹ thuật và nhận báo giá tốt nhất!</p>
+    <a href="tel:0983616472" class="btn btn-white"><i class="fas fa-phone-alt" style="margin-right:8px"></i>0983 616 472</a>
+    <a href="../index.html#contact" class="btn btn-outline-white" style="margin-left:12px">Gửi Yêu Cầu</a>
+  </div>
+</div>
+
+<footer class="footer-simple">
+  <div class="container" style="text-align:center;padding:24px 20px;background:var(--dark);color:#666;font-size:13px">
+    Copyright © 2025 KATASHI. All rights reserved. | <a href="../index.html" style="color:var(--blue2);text-decoration:none">Về trang chủ</a>
+  </div>
+</footer>
+
+<div class="floating">
+  <a href="#" class="float-btn fb"><i class="fab fa-facebook-messenger"></i></a>
+  <a href="tel:0983616472" class="float-btn call"><i class="fas fa-phone-alt"></i></a>
+</div>
+<button class="scroll-top show" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+<script>
+  const hb = document.getElementById('hamburger'), mn = document.getElementById('mobileNav');
+  hb.addEventListener('click',()=>{ hb.classList.toggle('open'); mn.classList.toggle('open'); });
+  document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click',()=>{ document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); }));
+  window.addEventListener('scroll',()=>document.getElementById('scrollTop').classList.toggle('show',scrollY>300));
+</script>
+</body>
+</html>

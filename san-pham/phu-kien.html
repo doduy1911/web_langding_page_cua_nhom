@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phụ Kiện Nhôm Katashi - Nhôm Tiêu Chuẩn Nhật</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../style-common.css" />
+  <style>
+    .page-hero { background:linear-gradient(135deg,#222 0%,#003f8a 100%); color:#fff; padding:60px 0 40px; text-align:center; }
+    .page-hero h1 { font-size:clamp(24px,4vw,40px); font-weight:900; margin-bottom:10px; }
+    .page-hero p { font-size:16px; opacity:.85; max-width:540px; margin:0 auto 20px; }
+    .breadcrumb { display:flex; gap:8px; align-items:center; justify-content:center; font-size:13px; opacity:.75; flex-wrap:wrap; }
+    .breadcrumb a { color:#fff; text-decoration:none; }
+
+    .products-wrap { padding:60px 0; }
+    .cat-title { font-size:20px; font-weight:800; color:var(--dark); margin:40px 0 20px; padding-bottom:10px; border-bottom:2px solid var(--blue2); display:flex; align-items:center; gap:10px; }
+    .cat-title:first-of-type { margin-top:0; }
+    .cat-title i { color:var(--blue2); font-size:18px; }
+
+    .products-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-bottom:16px; }
+    .product-card { background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 3px 14px rgba(0,0,0,.07); transition:.25s; text-decoration:none; color:inherit; }
+    .product-card:hover { transform:translateY(-5px); box-shadow:0 12px 32px rgba(0,0,0,.14); }
+    .product-card .thumb { height:190px; overflow:hidden; background:#f5f5f5; position:relative; }
+    .product-card .thumb img { width:100%;height:100%;object-fit:cover; transition:transform .4s; }
+    .product-card:hover .thumb img { transform:scale(1.06); }
+    .overlay { position:absolute;inset:0;background:rgba(0,89,193,.82);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s; }
+    .product-card:hover .overlay { opacity:1; }
+    .overlay span { color:#fff;font-size:13px;font-weight:700; }
+    .product-card .body { padding:14px 16px 18px; }
+    .product-card h3 { font-size:13.5px;font-weight:700;color:var(--dark);margin-bottom:4px;line-height:1.4; }
+    .product-card p { font-size:12.5px;color:#888;line-height:1.5;margin-bottom:10px; }
+    .product-card .specs-mini { display:flex;flex-direction:column;gap:4px;margin-bottom:12px; }
+    .product-card .spec-row { display:flex;justify-content:space-between;font-size:12px;color:#666; }
+    .product-card .spec-row span:first-child { color:#aaa; }
+    .tag { font-size:11px;font-weight:600;color:var(--blue2);background:var(--light);padding:3px 9px;border-radius:3px;display:inline-block; }
+
+    .brand-section { background:var(--light); padding:50px 0; }
+    .brands-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .brand-card { background:#fff; border-radius:12px; padding:28px 24px; text-align:center; box-shadow:0 3px 14px rgba(0,0,0,.07); }
+    .brand-card .brand-logo { width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue2));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff; }
+    .brand-card h4 { font-size:16px;font-weight:800;color:var(--dark);margin-bottom:8px; }
+    .brand-card p { font-size:13.5px;color:#666;line-height:1.7; }
+
+    @media(max-width:900px){ .products-grid{grid-template-columns:repeat(2,1fr);} .brands-grid{grid-template-columns:1fr 1fr;} }
+    @media(max-width:480px){ .products-grid{grid-template-columns:1fr 1fr;gap:12px;} .brands-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <div class="container inner">
+    <div class="left">
+      <span><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:5px"></i>Hiệp Thuận 3, Hát Môn, Hà Nội</span>
+      <a href="tel:0983616472"><i class="fas fa-phone-alt" style="color:var(--gold);margin-right:5px"></i>0983 616 472</a>
+    </div>
+    <div class="right"><a href="../index.html"><i class="fas fa-home"></i> Trang chủ</a></div>
+  </div>
+</div>
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">
+        <img src="../images/logonew.png" alt="Katashi" onerror="this.style.display='none'">
+        <div class="logo-text"><span>KATASHI</span><span>Nhôm Tiêu Chuẩn Nhật</span></div>
+      </a>
+      <nav><ul>
+        <li><a href="../index.html">Trang chủ</a></li>
+        <li><a href="../index.html#about">Giới thiệu</a></li>
+        <li><a href="#" class="active">Sản phẩm ▾</a>
+          <ul class="dropdown">
+            <li><a href="cua-nhom.html">Cửa Nhôm Katashi</a></li>
+            <li><a href="mat-dung.html">Hệ Mặt Dựng</a></li>
+            <li><a href="cua-cuon.html">Cửa Cuốn Katashi</a></li>
+            <li><a href="phu-kien.html">Phụ Kiện</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#news">Tin tức</a></li>
+        <li><a href="../index.html#contact">Liên hệ</a></li>
+      </ul></nav>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav"><ul>
+    <li><a href="../index.html">Trang chủ</a></li>
+    <li><a href="cua-nhom.html">Cửa Nhôm</a></li>
+    <li><a href="mat-dung.html">Hệ Mặt Dựng</a></li>
+    <li><a href="cua-cuon.html">Cửa Cuốn</a></li>
+    <li><a href="phu-kien.html">Phụ Kiện</a></li>
+    <li><a href="../index.html#contact">Liên hệ</a></li>
+  </ul></div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Trang chủ</a><span>/</span><span>Phụ Kiện Nhôm</span></div>
+    <h1 style="margin-top:16px">PHỤ KIỆN NHÔM CAO CẤP</h1>
+    <p>Bộ sưu tập phụ kiện nhôm đồng bộ – bản lề, tay nắm, gioăng cao su, thanh trượt nhập khẩu chính hãng.</p>
+  </div>
+</div>
+
+<section class="products-wrap">
+  <div class="container">
+
+    <div class="cat-title"><i class="fas fa-cog"></i> Bản Lề</div>
+    <div class="products-grid">
+      <a href="chi-tiet/ban-le-xingfa-2d.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/ban-le-xingfa-2d.jpg" alt="Bản Lề Xingfa 2D"><div class="overlay"><span>Xem chi tiết</span></div></div>
+        <div class="body">
+          <h3>BẢN LỀ XINGFA 2D</h3>
+          <p>Điều chỉnh 2 chiều lên/xuống và trái/phải</p>
+          <div class="specs-mini">
+            <div class="spec-row"><span>Vật liệu</span><span>Hợp kim kẽm</span></div>
+            <div class="spec-row"><span>Tải trọng</span><span>80kg/cánh</span></div>
+            <div class="spec-row"><span>Xuất xứ</span><span>Xingfa – Trung Quốc</span></div>
+          </div>
+          <span class="tag">Bản lề</span>
+        </div>
+      </a>
+      <a href="chi-tiet/ban-le-xingfa-4d.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/ban-le-xingfa-4d.jpg" alt="Bản Lề Xingfa 4D"><div class="overlay"><span>Xem chi tiết</span></div></div>
+        <div class="body">
+          <h3>BẢN LỀ XINGFA 4D</h3>
+          <p>Điều chỉnh 4 chiều, lắp đặt chính xác hoàn hảo</p>
+          <div class="specs-mini">
+            <div class="spec-row"><span>Vật liệu</span><span>Hợp kim nhôm cao cấp</span></div>
+            <div class="spec-row"><span>Tải trọng</span><span>120kg/cánh</span></div>
+            <div class="spec-row"><span>Xuất xứ</span><span>Xingfa – Trung Quốc</span></div>
+          </div>
+          <span class="tag">Bản lề</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="cat-title"><i class="fas fa-key"></i> Tay Nắm Cửa</div>
+    <div class="products-grid">
+      <a href="chi-tiet/tay-nam-kado.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/tay-nam-kado.jpg" alt="Tay Nắm KADO"><div class="overlay"><span>Xem chi tiết</span></div></div>
+        <div class="body">
+          <h3>TAY NẮM KADO</h3>
+          <p>Thiết kế hiện đại, bề mặt xi bóng, chống gỉ sét vĩnh cửu</p>
+          <div class="specs-mini">
+            <div class="spec-row"><span>Vật liệu</span><span>Inox 304</span></div>
+            <div class="spec-row"><span>Màu sắc</span><span>Bạc, đen, vàng đồng</span></div>
+            <div class="spec-row"><span>Thương hiệu</span><span>KADO – Đức</span></div>
+          </div>
+          <span class="tag">Tay nắm</span>
+        </div>
+      </a>
+      <a href="chi-tiet/tay-nam-mado.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/tay-nam-mado.jpg" alt="Tay Nắm MADO"><div class="overlay"><span>Xem chi tiết</span></div></div>
+        <div class="body">
+          <h3>TAY NẮM MADO</h3>
+          <p>Tay nắm nhập khẩu MADO – chuẩn châu Âu, độ bền vượt trội</p>
+          <div class="specs-mini">
+            <div class="spec-row"><span>Vật liệu</span><span>Hợp kim nhôm</span></div>
+            <div class="spec-row"><span>Màu sắc</span><span>Trắng, nâu, xám</span></div>
+            <div class="spec-row"><span>Thương hiệu</span><span>MADO – Thổ Nhĩ Kỳ</span></div>
+          </div>
+          <span class="tag">Tay nắm</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="cat-title"><i class="fas fa-tools"></i> Phụ Kiện Khác</div>
+    <div class="products-grid">
+      <a href="chi-tiet/thanh-chong-gio.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/phu-kien-5.jpg" alt="Thanh Chống Gió"><div class="overlay"><span>Xem chi tiết</span></div></div>
+        <div class="body">
+          <h3>THANH CHỐNG GIÓ</h3>
+          <p>Thanh gia cường chống gió bão cấp 12 cho cửa nhôm</p>
+          <div class="specs-mini">
+            <div class="spec-row"><span>Vật liệu</span><span>Thép mạ kẽm</span></div>
+            <div class="spec-row"><span>Kích thước</span><span>Theo yêu cầu</span></div>
+          </div>
+          <span class="tag">Gia cường</span>
+        </div>
+      </a>
+      <a href="chi-tiet/gioang-cao-su.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/phu-kien-6.jpg" alt="Gioăng Cao Su"><div class="overlay"><span>Xem chi tiết</span></div></div>
+        <div class="body">
+          <h3>GIOĂNG CAO SU EPDM</h3>
+          <p>Gioăng EPDM chịu nhiệt, chống tia UV, kín nước bền lâu</p>
+          <div class="specs-mini">
+            <div class="spec-row"><span>Vật liệu</span><span>Cao su EPDM</span></div>
+            <div class="spec-row"><span>Độ bền</span><span>15–20 năm</span></div>
+          </div>
+          <span class="tag">Gioăng</span>
+        </div>
+      </a>
+      <a href="chi-tiet/thanh-truot.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/phu-kien-7.jpg" alt="Thanh Trượt"><div class="overlay"><span>Xem chi tiết</span></div></div>
+        <div class="body">
+          <h3>HỆ THANH TRƯỢT</h3>
+          <p>Thanh trượt inox êm ái, tải trọng cao cho cửa trượt</p>
+          <div class="specs-mini">
+            <div class="spec-row"><span>Vật liệu</span><span>Inox 304</span></div>
+            <div class="spec-row"><span>Tải trọng</span><span>80–150kg</span></div>
+          </div>
+          <span class="tag">Hệ trượt</span>
+        </div>
+      </a>
+      <a href="chi-tiet/vit-dai-oc.html" class="product-card">
+        <div class="thumb"><img src="../images/sanpham/phu-kien-8.jpg" alt="Vít Inox"><div class="overlay"><span>Xem chi tiết</span></div></div>
+        <div class="body">
+          <h3>BỘ VÍT & ĐAI ỐC INOX</h3>
+          <p>Bộ vít inox 304 chống gỉ hoàn toàn, đa kích thước</p>
+          <div class="specs-mini">
+            <div class="spec-row"><span>Vật liệu</span><span>Inox 304 / 316</span></div>
+            <div class="spec-row"><span>Kích thước</span><span>M4 – M12</span></div>
+          </div>
+          <span class="tag">Bu lông vít</span>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- THƯƠNG HIỆU -->
+<section class="brand-section">
+  <div class="container">
+    <div class="section-title"><div class="tag">Thương Hiệu</div><h2>THƯƠNG HIỆU PHỤ KIỆN CHÍNH HÃNG</h2><div class="divider"></div></div>
+    <div class="brands-grid">
+      <div class="brand-card"><div class="brand-logo">X</div><h4>XINGFA</h4><p>Thương hiệu phụ kiện nhôm hàng đầu Trung Quốc, chuyên bản lề điều chỉnh đa chiều chất lượng cao.</p></div>
+      <div class="brand-card"><div class="brand-logo">K</div><h4>KADO</h4><p>Thương hiệu Đức nổi tiếng với tay nắm cửa inox cao cấp, thiết kế hiện đại, bền trên 20 năm.</p></div>
+      <div class="brand-card"><div class="brand-logo">M</div><h4>MADO</h4><p>Thương hiệu Thổ Nhĩ Kỳ – chuyên phụ kiện cửa nhôm theo chuẩn châu Âu EN, đa dạng màu sắc.</p></div>
+    </div>
+  </div>
+</section>
+
+<div style="background:linear-gradient(135deg,var(--blue),var(--blue2));padding:50px 0;text-align:center;color:#fff">
+  <div class="container">
+    <h2 style="font-size:clamp(20px,3vw,30px);font-weight:800;margin-bottom:12px">Cần Báo Giá Phụ Kiện?</h2>
+    <p style="opacity:.85;margin-bottom:24px;font-size:15px">Liên hệ ngay để được tư vấn và báo giá sỉ/lẻ phụ kiện nhôm chính hãng.</p>
+    <a href="tel:0983616472" class="btn btn-white"><i class="fas fa-phone-alt" style="margin-right:8px"></i>0983 616 472</a>
+    <a href="../index.html#contact" class="btn btn-outline-white" style="margin-left:12px">Gửi Yêu Cầu</a>
+  </div>
+</div>
+<footer><div class="container" style="text-align:center;padding:24px 20px;background:var(--dark);color:#666;font-size:13px">Copyright © 2025 KATASHI. All rights reserved. | <a href="../index.html" style="color:var(--blue2);text-decoration:none">Về trang chủ</a></div></footer>
+<div class="floating">
+  <a href="#" class="float-btn fb"><i class="fab fa-facebook-messenger"></i></a>
+  <a href="tel:0983616472" class="float-btn call"><i class="fas fa-phone-alt"></i></a>
+</div>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+<script>
+  const hb=document.getElementById('hamburger'),mn=document.getElementById('mobileNav');
+  hb.addEventListener('click',()=>{hb.classList.toggle('open');mn.classList.toggle('open');});
+  window.addEventListener('scroll',()=>document.getElementById('scrollTop').classList.toggle('show',scrollY>300));
+</script>
+</body></html>
